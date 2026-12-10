@@ -1,0 +1,126 @@
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 3rem;
+  letter-spacing: 6px;
+  margin: 0;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+}
+
+.header h1 span {
+  color: var(--text);
+}
+
+.header p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.status {
+  color: var(--muted);
+  margin: 12px 0 20px;
+}
+
+button {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: rgba(0, 240, 255, 0.12);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.4);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #0a1224;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.badge.Low { background: rgba(61, 220, 151, 0.15); color: var(--ok); }
+.badge.Medium { background: rgba(255, 176, 32, 0.15); color: var(--warn); }
+.badge.High { background: rgba(255, 77, 109, 0.15); color: var(--danger); }
+
+.findings {
+  color: var(--muted);
+  padding-left: 18px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.card + .card {
+  margin-top: 24px;
+}
+
+input[type="file"] {
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.decoded {
+  word-break: break-all;
+  background: #0a1224;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--accent);
+}
