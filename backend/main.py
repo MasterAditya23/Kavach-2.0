@@ -1,10 +1,14 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from dotenv import load_dotenv
 
 load_dotenv()
 
-from services.gemini import ask_gemini
+from routers.chat import router as chat_router
+from routers.qr import router as qr_router
+from routers.apk import router as apk_router
 
 app = FastAPI(
     title="Kavach 2.0 API",
@@ -12,20 +16,27 @@ app = FastAPI(
     version="2.0.0",
 )
 
+# Comma-separated list of websites allowed to call this backend.
+# Locally this uses the default. On Render, we set ALLOWED_ORIGINS to include the Vercel link.
+DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-from routers.chat import router as chat_router
-from routers.qr import router as qr_router
-from routers.apk import router as apk_router
 app.include_router(chat_router)
 app.include_router(qr_router)
 app.include_router(apk_router)
+
 
 @app.get("/")
 def root():
@@ -35,12 +46,3 @@ def root():
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
-
-
-@app.get("/api/test-gemini")
-def test_gemini():
-    try:
-        reply = ask_gemini('Reply only in JSON like {"message": "Kavach is working"}')
-        return {"gemini_reply": reply}
-    except Exception as e:
-        return {"error": str(e)}
